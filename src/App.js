@@ -1,5 +1,16 @@
-const App = () => {
-  return <div className="App">Human Resource Management System</div>;
-};
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { HomePage, NotFound, SignInPage, SignUpPage } from "./pages";
 
-export default App;
+export const App = () => {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/sign-in" element={<SignInPage />} />
+        <Route path="/sign-up" element={<SignUpPage />} />
+        <Route path="/404" element={<NotFound />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </BrowserRouter>
+  );
+};
