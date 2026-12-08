@@ -1,0 +1,224 @@
+.my-requests {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 16px 48px;
+  flex: 1;
+}
+
+.balance-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.balance-card {
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.balance-card-title {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.balance-card-value {
+  margin: 8px 0 2px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.balance-card-sub {
+  margin: 0;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.requests-title {
+  margin: 32px 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.requests-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.date-filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.date-filter input {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+  outline: none;
+  color-scheme: light;
+}
+
+[data-theme="dark"] .date-filter input {
+  color-scheme: dark;
+}
+
+.date-filter input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 1;
+}
+
+.date-filter-separator {
+  color: var(--text-muted);
+}
+
+.request-button {
+  height: 34px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--surface);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.request-button:hover {
+  opacity: 0.85;
+}
+
+.requests-message {
+  margin: 48px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.requests-error {
+  color: #e5484d;
+}
+
+.requests-empty {
+  margin: 120px 0;
+  text-align: center;
+}
+
+.requests-empty-title {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.requests-empty-sub {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.request-group {
+  margin-bottom: 20px;
+}
+
+.request-group-date {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.request-group-label {
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.request-item {
+  margin-bottom: 8px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.request-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.request-item-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.request-item-date {
+  margin: 6px 0 0;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.status-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-pending {
+  background: #fff1d6;
+  color: #b25e09;
+}
+
+.status-approved {
+  background: #d9f5e3;
+  color: #1a7f43;
+}
+
+.status-rejected {
+  background: #fde0e0;
+  color: #c62828;
+}
+
+[data-theme="dark"] .status-pending {
+  background: #3a2a10;
+  color: #f5a623;
+}
+
+[data-theme="dark"] .status-approved {
+  background: #12301f;
+  color: #4cc38a;
+}
+
+[data-theme="dark"] .status-rejected {
+  background: #3a1616;
+  color: #ff7b7b;
+}
+
+@media (max-width: 520px) {
+  .balance-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .requests-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

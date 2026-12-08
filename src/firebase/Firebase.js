@@ -6,7 +6,7 @@ import {
   signOut,
   updateProfile,
 } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+import { doc, getFirestore, serverTimestamp, setDoc } from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: process.env.REACT_APP_FIREBASE_API_KEY,
@@ -19,13 +19,29 @@ const firebaseConfig = {
 
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
+export const database = getFirestore(app);
 
-export const signUpFunction = (firstName, lastName, email, password) => {
-  return createUserWithEmailAndPassword(auth, email, password).then(() => {
-    return updateProfile(auth.currentUser, {
-      displayName: `${firstName} ${lastName}`,
-    });
+export const signUpFunction = async (firstName, lastName, email, password) => {
+  const userCredential = await createUserWithEmailAndPassword(
+    auth,
+    email,
+    password,
+  );
+  const user = userCredential.user;
+
+  await updateProfile(user, {
+    displayName: `${firstName} ${lastName}`,
   });
+
+  await setDoc(doc(database, "users", user.uid), {
+    uid: user.uid,
+    firstName,
+    lastName,
+    email,
+    createdAt: serverTimestamp(),
+  });
+
+  return user;
 };
 
 export const signInFunction = (email, password) => {
@@ -35,5 +51,3 @@ export const signInFunction = (email, password) => {
 export const signOutFunction = () => {
   return signOut(auth);
 };
-
-export const database = getFirestore(app);
